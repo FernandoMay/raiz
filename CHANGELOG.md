@@ -1,3 +1,7 @@
 ## 1.0.0
 
-- Initial version.
+- Initial release of Raíz (Project Genesis Engine).
+- `raiz create <name>` with template profiles: `basic`, `complete`, `store`.
+- Material 3 theming with `ColorScheme.fromSeed` and optional dark theme.
+- Generates CI/CD (GitHub Actions), model tests, and branded README.
+- Git init + optional remote push after generation.

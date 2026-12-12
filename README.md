@@ -31,6 +31,10 @@
 # Generate a new project
 dart run raiz create my_app
 
+# Install globally (once published):
+dart pub global activate raiz
+raiz create my_app
+
 # Or from any directory:
 dart run /path/to/raiz create my_app -c 0xFF2E7D32 -t "My App"
 ```
@@ -108,5 +112,5 @@ Built for the **Next Stop China** International Sci-Tech Innovation Competition 
 
 <p align="center">
   <sub>Made with ❤️ for We Empower · AIESEC · Next Stop China</sub><br>
-  <sub>© 2026 Raíz. All rights reserved.</sub>
+  <sub>© 2026 Raíz · MIT License</sub>
 </p>
