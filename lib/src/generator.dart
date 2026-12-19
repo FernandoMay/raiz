@@ -16,11 +16,13 @@ class RaizGenerator {
 
   Future<void> generate() async {
     cli.banner();
-    print('  ${cli.dim('Profile:')} ${config.profile.id}  '
-        '${cli.dim('·')}  '
-        '${cli.dim('Seed:')} ${config.seedColor}  '
-        '${cli.dim('·')}  '
-        '${cli.dim('Dark:')} ${config.darkTheme ? 'yes' : 'no'}\n');
+    print(
+      '  ${cli.dim('Profile:')} ${config.profile.id}  '
+      '${cli.dim('·')}  '
+      '${cli.dim('Seed:')} ${config.seedColor}  '
+      '${cli.dim('·')}  '
+      '${cli.dim('Dark:')} ${config.darkTheme ? 'yes' : 'no'}\n',
+    );
 
     await _step('Scaffolding Flutter project', _flutterCreate);
     await _step('pubspec.yaml', _modifyPubspec);
@@ -77,8 +79,12 @@ class RaizGenerator {
     if (config.description != null) {
       args.addAll(['--description', config.description!]);
     }
-    final r = await Process.run('flutter', args,
-        workingDirectory: target, runInShell: true);
+    final r = await Process.run(
+      'flutter',
+      args,
+      workingDirectory: target,
+      runInShell: true,
+    );
     if (r.exitCode != 0) throw Exception(r.stderr);
   }
 
@@ -91,15 +97,17 @@ class RaizGenerator {
 
     if (!c.contains('flutter_lints')) {
       c = c.replaceFirst(
-          RegExp(r'dev_dependencies:'),
-          'dev_dependencies:\n  flutter_lints: ^5.0.0');
+        RegExp(r'dev_dependencies:'),
+        'dev_dependencies:\n  flutter_lints: ^5.0.0',
+      );
     }
 
     if (config.profile != RaizProfile.basic && !c.contains('provider:')) {
       // Add provider + go_router after the existing cupertino_icons dependency
       c = c.replaceFirst(
-          RegExp(r'  cupertino_icons: \^1\.0\.\d+'),
-          '${'  cupertino_icons: ^1.0.8'}\n  provider: ^6.1.2\n  go_router: ^14.8.0');
+        RegExp(r'  cupertino_icons: \^1\.0\.\d+'),
+        '${'  cupertino_icons: ^1.0.8'}\n  provider: ^6.1.2\n  go_router: ^14.8.0',
+      );
     }
 
     await f.writeAsString(c);
@@ -151,20 +159,32 @@ class RaizGenerator {
       homeWidget.writeln('        child: Padding(');
       homeWidget.writeln('          padding: const EdgeInsets.all(24.0),');
       homeWidget.writeln('          child: Column(');
-      homeWidget.writeln('            mainAxisAlignment: MainAxisAlignment.center,');
+      homeWidget.writeln(
+        '            mainAxisAlignment: MainAxisAlignment.center,',
+      );
       homeWidget.writeln('            children: [');
       homeWidget.writeln('              Icon(Icons.rocket_launch, size: 64,');
-      homeWidget.writeln('                  color: theme.colorScheme.primary),');
+      homeWidget.writeln(
+        '                  color: theme.colorScheme.primary),',
+      );
       homeWidget.writeln('              const SizedBox(height: 16),');
       homeWidget.writeln("              Text('$title',");
-      homeWidget.writeln('                  style: theme.textTheme.headlineMedium?.copyWith(');
+      homeWidget.writeln(
+        '                  style: theme.textTheme.headlineMedium?.copyWith(',
+      );
       homeWidget.writeln('                      fontWeight: FontWeight.bold,');
-      homeWidget.writeln('                      color: theme.colorScheme.primary)),');
+      homeWidget.writeln(
+        '                      color: theme.colorScheme.primary)),',
+      );
       homeWidget.writeln('              const SizedBox(height: 8),');
       homeWidget.writeln("              Text('$desc',");
       homeWidget.writeln('                  textAlign: TextAlign.center,');
-      homeWidget.writeln('                  style: theme.textTheme.bodyLarge?.copyWith(');
-      homeWidget.writeln('                      color: theme.colorScheme.onSurfaceVariant)),');
+      homeWidget.writeln(
+        '                  style: theme.textTheme.bodyLarge?.copyWith(',
+      );
+      homeWidget.writeln(
+        '                      color: theme.colorScheme.onSurfaceVariant)),',
+      );
       homeWidget.writeln('            ],');
       homeWidget.writeln('          ),');
       homeWidget.writeln('        ),');
@@ -174,7 +194,8 @@ class RaizGenerator {
       homeWidget.writeln('}');
     }
 
-    final mainContent = '''
+    final mainContent =
+        '''
 ${imports.toString()}
 import 'package:flutter/material.dart';
 
@@ -696,7 +717,9 @@ class CartItem {
   // ─── Store: product screen ────────────────────────────────────
 
   Future<void> _writeProductScreen() async {
-    const priceExpr = r'\$' r'${product.price.toStringAsFixed(2)}';
+    const priceExpr =
+        r'\$'
+        r'${product.price.toStringAsFixed(2)}';
     await File('$_dir\\lib\\screens\\product_screen.dart').writeAsString('''
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -764,8 +787,12 @@ class ProductScreen extends StatelessWidget {
   // ─── Store: cart screen ───────────────────────────────────────
 
   Future<void> _writeCartScreen() async {
-    const totalExpr = r'\$' r'${item.total.toStringAsFixed(2)}';
-    const subtotalExpr = r'\$' r'${cart.subtotal.toStringAsFixed(2)}';
+    const totalExpr =
+        r'\$'
+        r'${item.total.toStringAsFixed(2)}';
+    const subtotalExpr =
+        r'\$'
+        r'${cart.subtotal.toStringAsFixed(2)}';
     await File('$_dir\\lib\\screens\\cart_screen.dart').writeAsString('''
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -872,16 +899,24 @@ class CartScreen extends StatelessWidget {
   // ─── Pub get ───────────────────────────────────────────────────
 
   Future<void> _pubGet() async {
-    final r = await Process.run('flutter', ['pub', 'get'],
-        workingDirectory: _dir, runInShell: true);
+    final r = await Process.run(
+      'flutter',
+      ['pub', 'get'],
+      workingDirectory: _dir,
+      runInShell: true,
+    );
     if (r.exitCode != 0) throw Exception(r.stderr);
   }
 
   // ─── Analyze ───────────────────────────────────────────────────
 
   Future<void> _analyze() async {
-    final r = await Process.run('flutter', ['analyze'],
-        workingDirectory: _dir, runInShell: true);
+    final r = await Process.run(
+      'flutter',
+      ['analyze'],
+      workingDirectory: _dir,
+      runInShell: true,
+    );
     final out = r.stdout as String;
     if (r.exitCode != 0 && !out.contains('No issues found')) {
       cli.fail('flutter analyze:\n$out');
@@ -892,26 +927,49 @@ class CartScreen extends StatelessWidget {
 
   Future<void> _setupGit() async {
     if (!await Directory('$_dir\\.git').exists()) {
-      final r = await Process.run('git', ['init'],
-          workingDirectory: _dir, runInShell: true);
+      final r = await Process.run(
+        'git',
+        ['init'],
+        workingDirectory: _dir,
+        runInShell: true,
+      );
       if (r.exitCode != 0) throw Exception(r.stderr);
     }
 
-    await Process.run('git', ['add', '-A'],
-        workingDirectory: _dir, runInShell: true);
     await Process.run(
-        'git', ['commit', '-m', 'Initial commit: ${config.projectTitle}'],
-        workingDirectory: _dir, runInShell: true);
+      'git',
+      ['add', '-A'],
+      workingDirectory: _dir,
+      runInShell: true,
+    );
+    await Process.run(
+      'git',
+      ['commit', '-m', 'Initial commit: ${config.projectTitle}'],
+      workingDirectory: _dir,
+      runInShell: true,
+    );
 
     if (config.remote != null) {
-      final r = await Process.run('git', ['remote', '-v'],
-          workingDirectory: _dir, runInShell: true);
+      final r = await Process.run(
+        'git',
+        ['remote', '-v'],
+        workingDirectory: _dir,
+        runInShell: true,
+      );
       if (!(r.stdout as String).contains('origin')) {
-        await Process.run('git', ['remote', 'add', 'origin', config.remote!],
-            workingDirectory: _dir, runInShell: true);
+        await Process.run(
+          'git',
+          ['remote', 'add', 'origin', config.remote!],
+          workingDirectory: _dir,
+          runInShell: true,
+        );
       }
-      await Process.run('git', ['push', '-u', 'origin', 'main', '--force'],
-          workingDirectory: _dir, runInShell: true);
+      await Process.run(
+        'git',
+        ['push', '-u', 'origin', 'main', '--force'],
+        workingDirectory: _dir,
+        runInShell: true,
+      );
     }
   }
 
@@ -920,7 +978,9 @@ class CartScreen extends StatelessWidget {
   void _printSummary() {
     print('');
     print('  ${cli.green('╔══════════════════════════════════════╗')}');
-    print('  ${cli.green('║')}  ✅ ${config.projectTitle} generated!  ${cli.green('║')}');
+    print(
+      '  ${cli.green('║')}  ✅ ${config.projectTitle} generated!  ${cli.green('║')}',
+    );
     print('  ${cli.green('╚══════════════════════════════════════╝')}');
     print('');
     print('  ${cli.bold('📁')}  $_dir');

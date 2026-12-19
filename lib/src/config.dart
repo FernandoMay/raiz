@@ -4,8 +4,7 @@ enum RaizProfile {
   basic('basic', 'Simple Material 3 app with CI/CD'),
 
   /// Full app with routing, state management, theme
-  complete('complete',
-      'Full app with go_router + Provider + theme file'),
+  complete('complete', 'Full app with go_router + Provider + theme file'),
 
   /// E-commerce scaffold with cart, products, checkout
   store('store', 'E-commerce app with cart + products + checkout');

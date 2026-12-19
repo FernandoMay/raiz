@@ -13,7 +13,10 @@ class Style {
 
   static String _ansi(String code) {
     try {
-      return stdout.hasTerminal ? '\x1b[$code' 'm' : '';
+      return stdout.hasTerminal
+          ? '\x1b[$code'
+                'm'
+          : '';
     } catch (_) {
       return '';
     }

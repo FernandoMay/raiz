@@ -1,3 +1,7 @@
+## 1.0.1
+
+- Apply `dart format` across `bin/` and `lib/` (fixes pub.dev static analysis score).
+
 ## 1.0.0
 
 - Initial release of Raíz (Project Genesis Engine).
