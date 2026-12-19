@@ -24,6 +24,7 @@
 - **Branded README** — Professional documentation generated automatically
 - **Dark theme support** — Optional `--dark` flag for theme mode system
 - **Git init + remote push** — Automatically initializes git, commits, and optionally pushes to your remote
+- **SPEC.md (opt-in)** — `--spec` generates a product & business spec with business rules, MVP feature table and acceptance criteria, wired to the chosen profile
 
 ## Quick Start
 
@@ -48,10 +49,15 @@ Options:
   -c, --seed-color     ColorScheme.fromSeed hex (default: 0xFF1976D2)
   -t, --title          Project display title
   -d, --description    Project description
+  -p, --profile        Template profile: basic, complete, store
   -o, --org            Org identifier (default: com.raiz)
   -k, --dark           Include dark theme
   -r, --remote         Git remote URL to push after generation
-  -p, --path           Parent directory (defaults to current dir)
+  -w, --path           Parent directory (defaults to current dir)
+  -s, --spec           Generate SPEC.md (business rules + MVP features)
+      --spec-file      Text/markdown brief to seed SPEC.md
+      --no-git         Skip git init
+      --no-install     Skip flutter pub get
   -h, --help           Show usage
 ```
 

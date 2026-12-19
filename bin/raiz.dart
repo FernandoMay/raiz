@@ -4,7 +4,7 @@ import 'package:raiz/src/config.dart';
 import 'package:raiz/src/generator.dart';
 import 'package:raiz/src/cli.dart' as cli;
 
-const String version = '1.0.0';
+const String version = '1.1.0';
 
 void main(List<String> args) {
   final parser = ArgParser()
@@ -48,10 +48,16 @@ void main(List<String> args) {
           help: 'Parent directory (defaults to current)',
         )
         ..addFlag('no-git', defaultsTo: false, help: 'Skip git init')
+        ..addFlag('no-install', defaultsTo: false, help: 'Skip flutter pub get')
         ..addFlag(
-          'no-install',
+          'spec',
+          abbr: 's',
           defaultsTo: false,
-          help: 'Skip flutter pub get',
+          help: 'Generate SPEC.md with business rules and MVP features',
+        )
+        ..addOption(
+          'spec-file',
+          help: 'Path to a text/markdown brief to seed SPEC.md',
         ),
     )
     ..addFlag('help', abbr: 'h', defaultsTo: false, help: 'Show help');
@@ -107,6 +113,18 @@ void main(List<String> args) {
     };
   }
 
+  // Optional long brief for SPEC.md
+  String? specBrief;
+  final specFile = cmd['spec-file'] as String?;
+  if (specFile != null) {
+    final file = File(specFile);
+    if (!file.existsSync()) {
+      print('${cli.red('❌ Error:')} spec file not found: $specFile\n');
+      return;
+    }
+    specBrief = file.readAsStringSync();
+  }
+
   final config = ProjectConfig(
     name: name,
     title: cmd['title'] as String?,
@@ -119,6 +137,8 @@ void main(List<String> args) {
     profile: profile,
     skipGit: cmd['no-git'] as bool,
     skipInstall: cmd['no-install'] as bool,
+    generateSpec: (cmd['spec'] as bool) || specBrief != null,
+    specBrief: specBrief,
   );
 
   final generator = RaizGenerator(config);

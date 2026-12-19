@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'config.dart';
 import 'cli.dart' as cli;
+import 'spec.dart';
 
 class RaizGenerator {
   final ProjectConfig config;
@@ -30,6 +31,9 @@ class RaizGenerator {
     await _step('.github/workflows/flutter.yml', _writeCI);
     await _step('test/models_test.dart', _writeTests);
     await _step('README.md', _writeReadme);
+    if (config.generateSpec) {
+      await _step('SPEC.md', _writeSpec);
+    }
 
     if (config.profile != RaizProfile.basic) {
       await _step('lib/theme/app_theme.dart', _writeTheme);
@@ -332,7 +336,7 @@ $desc
 - **Flutter** (SDK ^3.6.0) — Cross-platform UI framework
 - **Material 3** — Modern design with `ColorScheme.fromSeed`
 - **GitHub Actions** — CI/CD pipeline (analyze + test + build)
-${config.profile != RaizProfile.basic ? '- **Provider** — State management\n- **go_router** — Declarative routing\n' : ''}
+${config.profile != RaizProfile.basic ? '- **Provider** — State management\n- **go_router** — Declarative routing\n' : ''}${config.generateSpec ? '- **SPEC.md** — Especificación funcional: reglas de negocio, features del MVP y criterios de aceptación ([SPEC.md](SPEC.md))\n' : ''}
 ## Quick Start
 
 ```bash
@@ -369,6 +373,12 @@ Every push and pull request triggers:
 
 *Generated with [Raíz](https://github.com/FernandoMay/raiz) — Project Genesis Engine*
 ''');
+  }
+
+  // ─── SPEC.md ──────────────────────────────────────────────────
+
+  Future<void> _writeSpec() async {
+    await File('$_dir/SPEC.md').writeAsString(renderSpecMarkdown(config));
   }
 
   // ─── Non-basic: theme ──────────────────────────────────────────

@@ -1,5 +1,6 @@
 import 'package:raiz/src/config.dart';
 import 'package:raiz/src/generator.dart';
+import 'package:raiz/src/spec.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -70,6 +71,61 @@ void main() {
       final config = ProjectConfig(name: 'test_app');
       final gen = RaizGenerator(config);
       expect(gen, isNotNull);
+    });
+  });
+
+  group('SPEC.md renderer', () {
+    test('includes title, description and profile header', () {
+      final md = renderSpecMarkdown(
+        ProjectConfig(
+          name: 'pliegue',
+          title: 'Pliegue',
+          description: 'Catálogo offline-first',
+          profile: RaizProfile.complete,
+        ),
+      );
+      expect(md, contains('# Pliegue — Product & Business Spec'));
+      expect(md, contains('Catálogo offline-first'));
+      expect(md, contains('profile: complete'));
+    });
+
+    test('spec brief overrides the short description', () {
+      final md = renderSpecMarkdown(
+        ProjectConfig(
+          name: 'app',
+          description: 'short',
+          specBrief: 'long brief from file',
+        ),
+      );
+      expect(md, contains('long brief from file'));
+      expect(md, isNot(contains('\nshort\n')));
+    });
+
+    test('falls back when no description is given', () {
+      final md = renderSpecMarkdown(ProjectConfig(name: 'app'));
+      expect(md, contains('Definir problema, usuario objetivo'));
+    });
+
+    test('complete profile documents the real scaffold files', () {
+      final md = renderSpecMarkdown(
+        ProjectConfig(name: 'app', profile: RaizProfile.complete),
+      );
+      expect(md, contains('lib/router.dart'));
+      expect(md, contains('lib/providers/app_provider.dart'));
+      expect(md, contains('lib/theme/app_theme.dart'));
+    });
+
+    test('basic profile does not claim go_router or provider', () {
+      final md = renderSpecMarkdown(ProjectConfig(name: 'app'));
+      expect(md, isNot(contains('go_router')));
+      expect(md, contains('lib/main.dart'));
+    });
+
+    test('contains traceable IDs for rules, features and acceptance', () {
+      final md = renderSpecMarkdown(ProjectConfig(name: 'app'));
+      expect(md, contains('RN-01'));
+      expect(md, contains('F-01'));
+      expect(md, contains('AC-01'));
     });
   });
 }

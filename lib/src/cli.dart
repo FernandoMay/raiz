@@ -61,7 +61,7 @@ String magenta(String s) => Style.magentaText(s);
 void banner() {
   print('''
 ${Style.cyanText('  ╔══════════════════════════════════════╗')}
-${Style.cyanText('  ║')}          ${Style.boldText('RAÍZ')} v1.0.1            ${Style.cyanText('║')}
+${Style.cyanText('  ║')}          ${Style.boldText('RAÍZ')} v1.1.0            ${Style.cyanText('║')}
 ${Style.cyanText('  ║')}   ${Style.dimText('Project Genesis Engine')}     ${Style.cyanText('║')}
 ${Style.cyanText('  ╚══════════════════════════════════════╝')}
 ''');
@@ -83,6 +83,8 @@ ${Style.boldText('Options:')}
   -w, --path           Parent directory (defaults to current dir)
       --no-git         Skip git init
       --no-install     Skip flutter pub get
+  -s, --spec           Generate SPEC.md with business rules + MVP features
+      --spec-file      Text/markdown brief to seed SPEC.md
   -h, --help           Show this help
 
 ${Style.boldText('Profiles:')}

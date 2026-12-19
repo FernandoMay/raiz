@@ -35,6 +35,8 @@ class ProjectConfig {
   final RaizProfile profile;
   final bool skipGit;
   final bool skipInstall;
+  final bool generateSpec;
+  final String? specBrief;
 
   ProjectConfig({
     required this.name,
@@ -48,6 +50,8 @@ class ProjectConfig {
     this.profile = RaizProfile.basic,
     this.skipGit = false,
     this.skipInstall = false,
+    this.generateSpec = false,
+    this.specBrief,
   });
 
   /// Human-readable project title.
