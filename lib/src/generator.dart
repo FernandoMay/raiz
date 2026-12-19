@@ -9,7 +9,7 @@ class RaizGenerator {
 
   String get _dir {
     final base = config.path ?? Directory.current.path;
-    return '$base\\${config.name}';
+    return '$base/${config.name}';
   }
 
   // ─── Public API ────────────────────────────────────────────────
@@ -91,7 +91,7 @@ class RaizGenerator {
   // ─── pubspec ───────────────────────────────────────────────────
 
   Future<void> _modifyPubspec() async {
-    final f = File('$_dir\\pubspec.yaml');
+    final f = File('$_dir/pubspec.yaml');
     var c = await f.readAsString();
     c = c.replaceFirst(RegExp(r'sdk: .+'), 'sdk: ^3.6.0');
 
@@ -246,15 +246,15 @@ class MyApp extends StatelessWidget {
 ${homeWidget.toString()}
 ''';
 
-    await File('$_dir\\lib\\main.dart').writeAsString(mainContent);
+    await File('$_dir/lib/main.dart').writeAsString(mainContent);
   }
 
   // ─── CI/CD ─────────────────────────────────────────────────────
 
   Future<void> _writeCI() async {
-    final dir = Directory('$_dir\\.github\\workflows');
+    final dir = Directory('$_dir/.github/workflows');
     dir.createSync(recursive: true);
-    await File('${dir.path}\\flutter.yml').writeAsString('''
+    await File('${dir.path}/flutter.yml').writeAsString('''
 name: Flutter CI
 
 on:
@@ -286,14 +286,14 @@ jobs:
   // ─── Tests ─────────────────────────────────────────────────────
 
   Future<void> _writeTests() async {
-    final testDir = '$_dir\\test';
-    final old = File('$testDir\\widget_test.dart');
+    final testDir = '$_dir/test';
+    final old = File('$testDir/widget_test.dart');
     if (await old.exists()) await old.delete();
 
     final title = config.projectTitle;
     final seed = config.seedColor;
 
-    await File('$testDir\\models_test.dart').writeAsString('''
+    await File('$testDir/models_test.dart').writeAsString('''
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -322,7 +322,7 @@ void main() {
       RaizProfile.store => 'Store (E-commerce)',
     };
 
-    await File('$_dir\\README.md').writeAsString('''
+    await File('$_dir/README.md').writeAsString('''
 # ${config.projectTitle}
 
 $desc
@@ -375,8 +375,8 @@ Every push and pull request triggers:
 
   Future<void> _writeTheme() async {
     final seed = config.seedColorLiteral;
-    Directory('$_dir\\lib\\theme').createSync(recursive: true);
-    await File('$_dir\\lib\\theme\\app_theme.dart').writeAsString('''
+    Directory('$_dir/lib/theme').createSync(recursive: true);
+    await File('$_dir/lib/theme/app_theme.dart').writeAsString('''
 import 'package:flutter/material.dart';
 
 class AppTheme {
@@ -406,8 +406,8 @@ class AppTheme {
   // ─── Non-basic: model ──────────────────────────────────────────
 
   Future<void> _writeModel() async {
-    Directory('$_dir\\lib\\models').createSync(recursive: true);
-    await File('$_dir\\lib\\models\\item.dart').writeAsString('''
+    Directory('$_dir/lib/models').createSync(recursive: true);
+    await File('$_dir/lib/models/item.dart').writeAsString('''
 class Item {
   final String id;
   final String name;
@@ -450,8 +450,8 @@ class Item {
   // ─── Non-basic: provider ──────────────────────────────────────
 
   Future<void> _writeProvider() async {
-    Directory('$_dir\\lib\\providers').createSync(recursive: true);
-    await File('$_dir\\lib\\providers\\app_provider.dart').writeAsString('''
+    Directory('$_dir/lib/providers').createSync(recursive: true);
+    await File('$_dir/lib/providers/app_provider.dart').writeAsString('''
 import 'package:flutter/foundation.dart';
 
 class AppProvider extends ChangeNotifier {
@@ -477,7 +477,7 @@ class AppProvider extends ChangeNotifier {
   // ─── Non-basic: router ────────────────────────────────────────
 
   Future<void> _writeRouter() async {
-    await File('$_dir\\lib\\router.dart').writeAsString('''
+    await File('$_dir/lib/router.dart').writeAsString('''
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'screens/home_screen.dart';
@@ -516,9 +516,9 @@ class AppRouter extends StatelessWidget {
   // ─── Non-basic: screens ───────────────────────────────────────
 
   Future<void> _writeHomeScreen() async {
-    Directory('$_dir\\lib\\screens').createSync(recursive: true);
+    Directory('$_dir/lib/screens').createSync(recursive: true);
     final title = config.projectTitle;
-    await File('$_dir\\lib\\screens\\home_screen.dart').writeAsString('''
+    await File('$_dir/lib/screens/home_screen.dart').writeAsString('''
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/app_provider.dart';
@@ -580,7 +580,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   Future<void> _writeSecondScreen() async {
-    await File('$_dir\\lib\\screens\\second_screen.dart').writeAsString('''
+    await File('$_dir/lib/screens/second_screen.dart').writeAsString('''
 import 'package:flutter/material.dart';
 
 class SecondScreen extends StatelessWidget {
@@ -625,7 +625,7 @@ class SecondScreen extends StatelessWidget {
   // ─── Store: product model ─────────────────────────────────────
 
   Future<void> _writeProduct() async {
-    await File('$_dir\\lib\\models\\product.dart').writeAsString('''
+    await File('$_dir/lib/models/product.dart').writeAsString('''
 class Product {
   final String id;
   final String name;
@@ -663,7 +663,7 @@ class Product {
   // ─── Store: cart provider ─────────────────────────────────────
 
   Future<void> _writeCartProvider() async {
-    await File('$_dir\\lib\\providers\\cart_provider.dart').writeAsString('''
+    await File('$_dir/lib/providers/cart_provider.dart').writeAsString('''
 import 'package:flutter/foundation.dart';
 import '../models/product.dart';
 
@@ -720,7 +720,7 @@ class CartItem {
     const priceExpr =
         r'\$'
         r'${product.price.toStringAsFixed(2)}';
-    await File('$_dir\\lib\\screens\\product_screen.dart').writeAsString('''
+    await File('$_dir/lib/screens/product_screen.dart').writeAsString('''
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/product.dart';
@@ -793,7 +793,7 @@ class ProductScreen extends StatelessWidget {
     const subtotalExpr =
         r'\$'
         r'${cart.subtotal.toStringAsFixed(2)}';
-    await File('$_dir\\lib\\screens\\cart_screen.dart').writeAsString('''
+    await File('$_dir/lib/screens/cart_screen.dart').writeAsString('''
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/cart_provider.dart';
@@ -917,16 +917,29 @@ class CartScreen extends StatelessWidget {
       workingDirectory: _dir,
       runInShell: true,
     );
-    final out = r.stdout as String;
-    if (r.exitCode != 0 && !out.contains('No issues found')) {
-      cli.fail('flutter analyze:\n$out');
+    final out = '${r.stdout}${r.stderr}';
+    if (out.contains('No issues found')) return;
+
+    // Only errors and warnings are blocking; info-level lints are not.
+    final blocking = RegExp(
+      r'^\s*(error|warning) •',
+      multiLine: true,
+    ).hasMatch(out);
+    if (r.exitCode != 0 && blocking) {
+      throw Exception('flutter analyze:\n$out');
+    }
+    if (out.trim().isNotEmpty) {
+      print(
+        '  ${cli.dim('flutter analyze reported info-level lints (non-blocking):')}',
+      );
+      print('  ${cli.dim(out.trim())}');
     }
   }
 
   // ─── Git ───────────────────────────────────────────────────────
 
   Future<void> _setupGit() async {
-    if (!await Directory('$_dir\\.git').exists()) {
+    if (!await Directory('$_dir/.git').exists()) {
       final r = await Process.run(
         'git',
         ['init'],

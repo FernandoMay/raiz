@@ -61,7 +61,7 @@ String magenta(String s) => Style.magentaText(s);
 void banner() {
   print('''
 ${Style.cyanText('  ╔══════════════════════════════════════╗')}
-${Style.cyanText('  ║')}          ${Style.boldText('RAÍZ')} v1.0.0            ${Style.cyanText('║')}
+${Style.cyanText('  ║')}          ${Style.boldText('RAÍZ')} v1.0.1            ${Style.cyanText('║')}
 ${Style.cyanText('  ║')}   ${Style.dimText('Project Genesis Engine')}     ${Style.cyanText('║')}
 ${Style.cyanText('  ╚══════════════════════════════════════╝')}
 ''');
