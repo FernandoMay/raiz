@@ -1,6 +1,6 @@
 name: raiz
 description: Project Genesis Engine — generate production-ready Flutter projects with Material 3, CI/CD, tests, and brand identity.
-version: 1.1.0
+version: 1.1.1
 repository: https://github.com/FernandoMay/raiz
 issue_tracker: https://github.com/FernandoMay/raiz/issues
 

@@ -1,3 +1,7 @@
+## 1.1.1
+
+- Add dartdoc comments across the public API (pub.dev documentation score).
+
 ## 1.1.0
 
 - New `--spec` flag: generates `SPEC.md` with business rules, MVP feature table and acceptance criteria, adapted to the chosen profile.

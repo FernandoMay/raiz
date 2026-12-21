@@ -4,7 +4,7 @@ import 'package:raiz/src/config.dart';
 import 'package:raiz/src/generator.dart';
 import 'package:raiz/src/cli.dart' as cli;
 
-const String version = '1.1.0';
+const String version = '1.1.1';
 
 void main(List<String> args) {
   final parser = ArgParser()

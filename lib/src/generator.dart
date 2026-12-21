@@ -3,9 +3,16 @@ import 'config.dart';
 import 'cli.dart' as cli;
 import 'spec.dart';
 
+/// Generates a Flutter project from a [ProjectConfig].
+///
+/// The generator runs the full pipeline: `flutter create`, template files,
+/// optional `SPEC.md`, `flutter pub get`, `flutter analyze` and the initial
+/// git commit.
 class RaizGenerator {
+  /// Configuration used for this generation run.
   final ProjectConfig config;
 
+  /// Creates a generator for [config].
   RaizGenerator(this.config);
 
   String get _dir {
@@ -15,6 +22,7 @@ class RaizGenerator {
 
   // ─── Public API ────────────────────────────────────────────────
 
+  /// Runs the whole generation pipeline.
   Future<void> generate() async {
     cli.banner();
     print(
